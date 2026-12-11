@@ -3,7 +3,6 @@
 #include <stdlib.h>
 #include <string.h>
 
-// быстро глянуть результат !clang -Wall -Wextra % -o /tmp/%< && /tmp/%< arg1 arg2
 // void out_argument(char *argument) {
 //     for(int i = 0; *(argument+i) != '\0'; i++) {
 //         if (*(argument+i+1) != '\0') {
@@ -54,10 +53,14 @@
 
 int main(int argc, char *argv[]) {
    
-    char value1[25] = {};
-    char value2[25] = {};
+    if (argc != 3) {
+        printf("fuuuuu");
+        return 1;
+    }
+    char *value1 = argv[1];
+    char *value2 = argv[2];
+    char *value_tmp = 0;
     char answer[25] = {};
-    char sum_str[2] = {};
     int a = 0;
     int b = 0;
     int sum = 0;
@@ -65,29 +68,44 @@ int main(int argc, char *argv[]) {
     char digit_str[25] = {};
     int size_val1 = 0;
     int size_val2 = 0;
+    int size_tmp = 0;
     int distinct = 0;
     int max_size = 0;
-
+    int diff = 0;
     // char c = '0';
     
-    if (argc == 3) {
-        strcpy(value1, argv[1]);
-        strcpy(value2, argv[2]);
 
-        size_val1 = strlen(value1);
-        size_val2 = strlen(value2);
-
+    size_val1 = strlen(value1);
+    size_val2 = strlen(value2);
+    
 // добавка нулей меньшему по количеству символов значению
 
-        if (size_val1 < size_val2) {
-            distinct = size_val2 - size_val1;
-            add_null(value1, distinct);
+   //     if (size_val1 < size_val2) {
+    //        distinct = size_val2 - size_val1;
+     //       add_null(value1, distinct);
           
-        } else if(size_val2 < size_val1) {
-            distinct = size_val1 - size_val2; // разница в колве цифр
-            add_null(value2, distinct);
-        }
-        
+   //     } else if(size_val2 < size_val1) {
+    //        distinct = size_val1 - size_val2; // разница в колве цифр
+     //       add_null(value2, distinct);
+
+// нужно что бы число 1 было всегда большим чем число 2 (или равным ему), что бы последующие операции были одинаковыми
+    if (size_val1 < size_val2) {
+            size_tmp = size_val1;
+            size_val1 = size_val2;
+            size_val2 = size_tmp;
+
+            value_tmp = value1;
+            value1 = value2;
+            value2 = value_tmp;
+    }
+            
+    diff = size_val1 - size_val2;
+
+
+
+
+
+
 
         max_size = (size_val1 >= size_val2) ? size_val1 : size_val2;
         // printf("%d\n", max_size);
@@ -135,8 +153,5 @@ int main(int argc, char *argv[]) {
 
         }
 
-     else {
-        printf("fuuuuu");
-    }
 }
 
