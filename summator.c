@@ -11,24 +11,39 @@ char i_to_digit(int ch) { return ch + '0'; }
 
 int main(int argc, char *argv[]) {
 
-// fix1
-	if (argc != 3) {
-		printf("Не верное количество аргументов\n");
+// input file
+	if (argc != 2) {
+		printf("Для запуска введите имя_программы и имя_файла через пробел\n");
 		return 1;
 	}
 
-	if (((argv[1][0] < '0') || (argv[1][0] > '9')) || ((argv[2][0] < '0') || (argv[2][0] > '9'))) {
-		printf("Введены не допустимые символы\n");
+	FILE *fp;
+	char str1[MAX_LEN] = {};
+	char str2[MAX_LEN] = {};
+	
+	fp = fopen(argv[1], "r");
+	if (fp == NULL) {
+		printf("Не возможно прочитать файл\n");
+		return 1;
+	}
+	fgets(str1, MAX_LEN, fp);
+	fgets(str2, MAX_LEN, fp);
+// возможно нужно проверить что считалось в вал1 и вал2
+	char *value1 = str1;
+	char *value2 = str2;
+
+	if (((value1[0] < '0') || (value1[0] > '9')) || ((value2[0] < '0') || (value2[0] > '9'))) {
+		printf("Прочитаны не допустимые символы\n");
 		return 1;
 	}
 
-	if ((strlen(argv[1]) > (MAX_LEN - 3)) || (strlen(argv[2]) > (MAX_LEN - 3))) {
+	if ((strlen(value1) > (MAX_LEN - 3)) || (strlen(value2) > (MAX_LEN - 3))) {
 		printf("Переполнение буфера\n");
 		return 1;
 	}
 
-	char *value1 = argv[1];
-	char *value2 = argv[2];
+	// char *value1 = str1;
+	// char *value2 = str2;
 
 	char *value_tmp = 0;
 	char answer[MAX_LEN] = {};
@@ -115,4 +130,5 @@ int main(int argc, char *argv[]) {
 	} else {
 		printf(" %*s\n", size_val1, answer + pos);
 	}
+	fclose(fp);
 }
