@@ -10,7 +10,6 @@ int digit_to_int(char ch) { return ch - '0'; }
 char i_to_digit(int ch) { return ch + '0'; }
 
 int main(int argc, char *argv[]) {
-
 // input file
 	if (argc != 2) {
 		printf("Для запуска введите имя_программы и имя_файла через пробел\n");
@@ -18,22 +17,21 @@ int main(int argc, char *argv[]) {
 	}
 
 	FILE *fp;
-	char str1[MAX_LEN] = {};
-	char str2[MAX_LEN] = {};
-	
 	fp = fopen(argv[1], "r");
 	if (fp == NULL) {
-		printf("Не возможно прочитать файл\n");
+		printf("Не возможно прочитать файл/не верное имя файла\n");
 		return 1;
 	}
-	fgets(str1, MAX_LEN, fp);
-	fgets(str2, MAX_LEN, fp);
-// возможно нужно проверить что считалось в вал1 и вал2
-	char *value1 = str1;
-	char *value2 = str2;
+	char *value1 = malloc(MAX_LEN);
+	char *value2 = malloc(MAX_LEN);
+
+	fgets(value1, MAX_LEN, fp);
+	value1[strcspn(value1, "\n")] = '\0';
+	fgets(value2, MAX_LEN, fp);
+	value2[strcspn(value2, "\n")] = '\0';
 
 	if (((value1[0] < '0') || (value1[0] > '9')) || ((value2[0] < '0') || (value2[0] > '9'))) {
-		printf("Прочитаны не допустимые символы\n");
+		printf("Не корректные входные данные\n");
 		return 1;
 	}
 
@@ -41,9 +39,6 @@ int main(int argc, char *argv[]) {
 		printf("Переполнение буфера\n");
 		return 1;
 	}
-
-	// char *value1 = str1;
-	// char *value2 = str2;
 
 	char *value_tmp = 0;
 	char answer[MAX_LEN] = {};
@@ -78,7 +73,8 @@ int main(int argc, char *argv[]) {
 	// и заканчивается после сложения первой цифры длинного числа
 	// завязать цикл на коротком числе конечно можно, только после цикла придётся копировать в дополнительном цикле то что осталось от длинного числа в ответ. 
 	// А в данном варианте ответ формируется в одном цикле, что легко читается - всегда суммируются одни и те же переменные, просто когда короткое число кончается
-	// на его место подставляется ноль. Такова задумка=)
+	// на его место подставляется ноль. Такова задумка=) Вить, я соглашусь с тобой, что этот алгоритм не самый производительный - ну и пусть - мы об этом знаем! Ну
+	// или можно просто твою программу скопировать=)
 
 	for (int i = size_val1 - 1; i >= 0; --i) {
 		a = digit_to_int(value1[i]);
