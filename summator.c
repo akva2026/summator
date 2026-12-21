@@ -40,7 +40,7 @@ int main(int argc, char *argv[]) {
 		return 1;
 	}
 
-	char *value_tmp = 0;
+	char *value_tmp = NULL;
 	char answer[MAX_LEN] = {};
 	int a = 0;
 	int b = 0;
@@ -127,4 +127,6 @@ int main(int argc, char *argv[]) {
 		printf(" %*s\n", size_val1, answer + pos);
 	}
 	fclose(fp);
+	free(value1);
+	free(value2);
 }
